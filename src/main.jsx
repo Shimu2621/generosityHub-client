@@ -128,6 +128,7 @@ createRoot(document.getElementById("root")).render(
               />
             }
           />
+          <Route path="*" element={<ErrorPage />} />
         </Route>
       </Routes>
     </BrowserRouter>

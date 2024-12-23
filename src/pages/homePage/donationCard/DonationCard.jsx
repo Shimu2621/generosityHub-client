@@ -125,7 +125,7 @@ const DonationCard = () => {
       <div className="mt-20 text-center" data-aos="fade-up">
         <Link to={"/donationPage"}>
           <button className="px-6 py-3 rounded-sm transform -translate-y-1/2 bg-gradient-to-r from-green-500 to-green-900 text-white font-bold shadow-lg hover:shadow-green-500/50 transition-shadow ">
-            Show All
+            View All Donation
           </button>
         </Link>
       </div>

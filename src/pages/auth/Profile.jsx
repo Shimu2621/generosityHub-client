@@ -1,27 +1,85 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import useAuthProvider from "../../utils/authProvider/AuthProvider";
 import { CiEdit } from "react-icons/ci";
 import toast from "react-hot-toast";
+import axios from "axios";
 
 const Profile = () => {
-  const { user } = useAuthProvider();
-  const [successMessage, setSuccessMessage] = useState("");
-  const [loading, setLoading] = useState(true);
+  const { user, loading } = useAuthProvider();
+  const [userProfile, setUserProfile] = useState({
+    userName: "",
+    email: "",
+    userPhone: "",
+    address: {
+      street: "",
+      city: "",
+      zipCode: "",
+      country: "",
+    },
+    message: "",
+    userPhoto: "",
+  });
+  console.log("Address:", userProfile.address);
 
-  // If user is not logged in, show a message
+  // useEffect(() => {
+  //   const fetchProfile = async () => {
+  //     if (!user?.id) return; // Ensure user.id exists before making the request
+  //     try {
+  //       const response = await axios.get(
+  //         `http://localhost:4000/api/get-user/${user.id}`
+  //       );
+  //       console.log("Get user:", response);
+  //       setUserProfile(response.data);
+  //     } catch (error) {
+  //       console.log("Failed to fetch user profile:", error);
+  //     }
+  //   };
+  //   fetchProfile();
+  // }, [user?.id]);
+
+  // // Handle form input changes
+  // const handleChange = (e) => {
+  //   const { name, value } = e.target;
+  //   // Check name contains address related field
+  //   if (name.includes("address.")) {
+  //     const addressField = name.split(".")[1];
+  //     setUserProfile((prev) => ({
+  //       ...prev,
+  //       address: { ...prev.address, [addressField]: value },
+  //     }));
+  //   } else {
+  //     setUserProfile((prev) => ({ ...prev, [name]: value }));
+  //   }
+  // };
+
+  // const handleUpdate = async (e) => {
+  //   e.preventDefault();
+  //   try {
+  //     const response = await axios.put(
+  //       `http://localhost:4000/api/users/${user.id}`
+  //     );
+  //     console.log("Update User:", response);
+  //     setUserProfile(response.data);
+  //   } catch (error) {
+  //     console.log("Update error:", error);
+  //   }
+  // };
+
   if (!user) {
     return <div>Please log in to view your profile!</div>;
   }
 
-  const handleUpdate = (e) => {
-    e.preventDefault();
-    setLoading(true);
-    setTimeout(() => {
-      setLoading(false);
-      setSuccessMessage(successMessage);
-      toast.success("Profile updated successfully!");
-    }, 2000); // Simulate API response delay
-  };
+  // Spinner for Loading State
+  if (loading) {
+    return (
+      <div className="flex items-center justify-center min-h-screen bg-gray-100">
+        <div className="relative w-20 h-20">
+          <div className="absolute inset-0 animate-spin rounded-full border-4 border-t-green-500 border-b-transparent border-l-transparent"></div>
+          <div className="absolute inset-2 animate-spin-slower rounded-full border-4 border-t-transparent border-b-green-500 border-r-transparent"></div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="max-w-[1000px] mx-auto pt-20 h-auto">
@@ -37,10 +95,7 @@ const Profile = () => {
             alt="User"
           />
           {/* edit button */}
-          <button
-            onClick={handleUpdate}
-            className="flex justify-center items-center gap-2 btn btn-success text-sm md:text-base py-2 px-4 bg-gradient-to-r from-green-500 to-green-900 text-white font-bold  shadow-lg hover:shadow-green-500/50 transition-shadow"
-          >
+          <button className="flex justify-center items-center gap-2 btn btn-success text-sm md:text-base py-2 px-4 bg-gradient-to-r from-green-500 to-green-900 text-white font-bold  shadow-lg hover:shadow-green-500/50 transition-shadow">
             <span className="text-white">
               <CiEdit size={20} />
             </span>
@@ -52,11 +107,8 @@ const Profile = () => {
         <div className="h-[1px] m-4 bg-gray-300 my-4"></div>
 
         {/* Card */}
-        {successMessage && (
-          <div className="text-green-600 font-medium mt-4 px-8">
-            {successMessage}
-          </div>
-        )}
+        <div className="text-green-600 font-medium mt-4 px-8"></div>
+
         {
           <div className="card bg-gray-100 m-5 w-full max-w-[960px] rounded-md">
             <h2 className="p-6 text-xl font-semibold text-gray-500">
@@ -66,13 +118,15 @@ const Profile = () => {
               {/* Fullname */}
               <div className="form-control">
                 <label className="label">
-                  <span className="label-text text-gray-500 font-medium break-words">
+                  <span className="label-text text-gray-500 font-medium">
                     Fullname
                   </span>
                 </label>
                 <input
                   type="text"
-                  placeholder={user?.userName || "Enter your name"}
+                  name="userName"
+                  defaultValue={user.userName}
+                  placeholder="Enter your name"
                   className="input input-bordered rounded-md"
                   required
                 />
@@ -86,25 +140,14 @@ const Profile = () => {
                 </label>
                 <input
                   type="email"
-                  placeholder={user?.email || "Enter your email"}
+                  name="email"
+                  defaultValue={user.email}
+                  placeholder="Enter your email"
                   className="input input-bordered rounded-md"
                   required
                 />
               </div>
-              {/* Phone */}
-              <div className="form-control">
-                <label className="label">
-                  <span className="label-text text-gray-500 font-medium break-words">
-                    Phone Number (Optional)
-                  </span>
-                </label>
-                <input
-                  type="tel"
-                  placeholder={user?.userPhone || "Enter phone number"}
-                  className="input input-bordered rounded-md"
-                  required
-                />
-              </div>
+
               {/* Member date */}
               <div className="form-control">
                 <label className="label">
@@ -114,7 +157,7 @@ const Profile = () => {
                 </label>
                 <input
                   type="date"
-                  value={
+                  defaultValue={
                     new Date(user?.createdAt || Date.now())
                       .toISOString()
                       .split("T")[0]
@@ -124,80 +167,26 @@ const Profile = () => {
                 />
               </div>
             </form>
-            {/* Address */}
-            <div className="w-full ml-5 rounded-md py-2   mx-auto">
-              <h2 className="p-2">Address</h2>
-              <form className="card-body  py-2 px-5 grid grid-cols-2 gap-4 border border-gray-200 w-[96%] rounded-md">
-                {/* Street*/}
-                <div className="form-control">
-                  <label className="label">
-                    <span className="label-text text-gray-500 font-medium break-words">
-                      Street
-                    </span>
-                  </label>
-                  <input
-                    type="text"
-                    placeholder="Street"
-                    className="input input-bordered rounded-md"
-                    required
-                  />
-                </div>
-                {/* City */}
-                <div className="form-control">
-                  <label className="label">
-                    <span className="label-text text-gray-500 font-medium break-words">
-                      City
-                    </span>
-                  </label>
-                  <input
-                    type="text"
-                    placeholder="City"
-                    className="input input-bordered rounded-md"
-                    required
-                  />
-                </div>
-                {/* Zip code */}
-                <div className="form-control">
-                  <label className="label">
-                    <span className="label-text text-gray-500 font-medium break-words">
-                      Zip Code
-                    </span>
-                  </label>
-                  <input
-                    type="number"
-                    placeholder="Zip Code"
-                    className="input input-bordered rounded-md"
-                    required
-                  />
-                </div>
-                {/* Country*/}
-                <div className="form-control">
-                  <label className="label">
-                    <span className="label-text text-gray-500 font-medium break-words">
-                      Country
-                    </span>
-                  </label>
-                  <input
-                    type="text"
-                    placeholder="Country"
-                    className="input input-bordered text-gray-500 rounded-md"
-                    required
-                  />
-                </div>
-              </form>
-              {/* Message */}
-              <div>
-                <label className="label">
-                  <span className="label-text text-gray-500 font-medium break-words">
-                    Message
-                  </span>
-                </label>
-                <textarea
-                  placeholder="Message here"
-                  className="textarea textarea-bordered rounded-md textarea-sm w-full max-w-[920px]"
-                ></textarea>
-              </div>
-            </div>
+
+            {/* <form className="card-body pt-0 py-2 px-5 grid grid-cols-1 md:grid-cols-2 gap-4">
+             
+              {userProfile.address &&
+                ["street", "city", "zipCode", "country"].map((field) => (
+                  <div key={field} className="form-control">
+                    <label className="label">
+                      {field.charAt(0).toUpperCase() + field.slice(1)}
+                    </label>
+                    <input
+                      type="text"
+                      name={`address.${field}`}
+                      value={userProfile.address[field] || ""}
+                      placeholder={userProfile.address[field] || ""}
+                      onChange={handleChange}
+                      className="input input-bordered rounded-md"
+                    />
+                  </div>
+                ))}
+            </form> */}
           </div>
         }
       </div>

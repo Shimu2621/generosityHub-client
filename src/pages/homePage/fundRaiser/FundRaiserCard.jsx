@@ -167,7 +167,10 @@ const FundRaiserCard = () => {
         {/* View All Fundraisers Button */}
         <div className="text-center mt-10">
           <Link to="/fundraiserPage">
-            <button className="mt-8 px-4 py-3 rounded-sm transform -translate-y-1/2 bg-gradient-to-r from-green-500 to-green-900 text-white font-bold shadow-lg hover:shadow-green-500/50 transition-shadow">
+            <button
+              className="mt-8 px-4 py-3 rounded-sm transform -translate-y-1/2 bg-gradient-to-r from-green-500 to-green-900 text-white font-bold shadow-lg hover:shadow-green-500/50 transition-shadow"
+              data-aos="fade-up"
+            >
               View All Fundraiser
             </button>
           </Link>

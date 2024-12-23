@@ -16,16 +16,20 @@ const Navbar = () => {
   };
 
   return (
-    <div className="navbar bg-base-100 gap-80 max-w-screen-2xl mx-auto w-1/2 justify-center ">
+    <div className="navbar bg-base-100 flex  items-center justify-center gap-6 sm:gap-4 lg:gap-8 px-4 sm:px-6 lg:px-10 max-w-screen-xl mx-auto">
       <div className="navbar-start">
         <div className="dropdown">
-          <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden">
+          <div
+            tabIndex={0}
+            role="button"
+            className="btn btn-ghost block lg:hidden"
+          >
             <svg
               xmlns="http://www.w3.org/2000/svg"
-              className="h-5 w-5"
+              className="h-8 w-8 mt-3"
               fill="none"
               viewBox="0 0 24 24"
-              stroke="white"
+              stroke="green"
             >
               <path
                 strokeLinecap="round"
@@ -37,45 +41,45 @@ const Navbar = () => {
           </div>
           <ul
             tabIndex={0}
-            className="menu menu-sm dropdown-content bg-base-100 rounded-box z-[1] mt-3 w-52 p-2 shadow"
+            className="menu menu-md dropdown-content bg-base-100 rounded-box z-[1] m-3  mt-3  w-[120px]  shadow-lg"
           >
             <li>
-              <a>Home</a>
+              <NavLink to="/">Home</NavLink>
             </li>
             <li>
-              <a>Donation</a>
+              <NavLink to="/donationPage">Donation</NavLink>
             </li>
             <li>
-              <a>Fundraiser</a>
+              <NavLink to="/fundraiserPage">Fundraiser</NavLink>
             </li>
             <li>
-              <a>About Us</a>
+              <NavLink to="/aboutus">About Us</NavLink>
             </li>
             <li>
-              <a>Contact Us</a>
+              <NavLink to="/contactus">Contact Us</NavLink>
             </li>
           </ul>
         </div>
         {/* Logo Container */}
-        <div className="relative flex justify-center items-start mx-auto">
+        <div className="btn btn-ghost relative text-lg  items-start mx-auto gap-0  lg:flex md:flex hidden ">
           <img
             src={navlogo}
             alt="Logo"
-            className="h-16 w-16 object-contain left-20 top-0"
+            className="h-16 w-16 object-contain rounded-full pb-2"
           />
           <a
             style={{ boxShadow: "0 1px 0 0 gray" }}
-            className="font-bold text-md text-center underline decoration-gray-500 decoration-2 text-neutral-500 top-0 pt-4"
+            className="font-bold text-sm lg:text-lg text-center underline decoration-gray-500 decoration-2 text-neutral-500 pt-2"
           >
             Generosity
-            <span className="text-green-600 text-xl">Hub</span>
+            <span className="text-green-600 text-lg lg:text-xl">Hub</span>
           </a>
         </div>
       </div>
 
       {/* Navbar Center */}
       <div className="navbar-center hidden lg:flex">
-        <ul className="flex justify-center items-center space-x-6 text-center px-1">
+        <ul className="menu menu-horizontal flex justify-center items-center space-x-6 text-center px-1">
           <li>
             <NavLink
               to="/"
@@ -173,24 +177,27 @@ const Navbar = () => {
           </ul>
         </div>
       ) : (
-        <button className="btn btn-md custom-btn-size bg-gradient-to-r from-green-500 to-green-900 text-white font-bold rounded-lg shadow-lg hover:shadow-green-500/50 transition-shadow">
-          <Link to="/login">
-            <p>Join Us</p>
-          </Link>
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            className="h-6 w-6"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth="2"
-              d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"
-            />
-          </svg>
+        // <button className="btn btn-sm lg:btn-md custom-btn-size bg-gradient-to-r from-green-500 to-green-900 text-white font-bold rounded-lg shadow-lg hover:shadow-green-500/50 transition-shadow">
+        //   <Link to="/login">
+        //     <p>Join Us</p>
+        //   </Link>
+        //   <svg
+        //     xmlns="http://www.w3.org/2000/svg"
+        //     className="h-6 w-6"
+        //     fill="none"
+        //     viewBox="0 0 24 24"
+        //     stroke="currentColor"
+        //   >
+        //     <path
+        //       strokeLinecap="round"
+        //       strokeLinejoin="round"
+        //       strokeWidth="2"
+        //       d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"
+        //     />
+        //   </svg>
+        // </button>
+        <button className="lg:btn btn-sm btn-green text-white px-3 sm:px-1 lg:px-4 py-1 lg:py-2 bg-gradient-to-r from-green-500 to-green-900  font-bold rounded-lg shadow-lg hover:shadow-green-500/50 transition-shadow">
+          Join Us <span className="ml-2">❤️</span>
         </button>
       )}
     </div>

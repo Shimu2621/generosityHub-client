@@ -11,10 +11,16 @@ const Testimonials = () => {
 
   return (
     <div className="bg-gray-100 px-6 sm:px-10 md:px-20 lg:px-32 py-10 max-w-[1440px] mx-auto mb-30">
-      <h1 className="text-3xl sm:text-4xl font-bold text-center mb-2">
+      <h1
+        className="text-3xl sm:text-4xl font-bold text-center mb-2"
+        data-aos="zoom-in"
+      >
         Testimonials
       </h1>
-      <h2 className="text-xl sm:text-2xl text-gray-500 font-bold text-center mb-8">
+      <h2
+        className="text-xl sm:text-2xl text-gray-500 font-bold text-center mb-8"
+        data-aos="zoom-in"
+      >
         What People Are Saying About Us!
       </h2>
 
@@ -22,13 +28,14 @@ const Testimonials = () => {
         {testimonials.map(({ id, name, photo, quote }) => (
           <div
             key={id}
-            className="bg-white shadow-lg p-6 mx-6 sm:mx-10 md:mx-12 lg:mx-16 xl:mx-20 object-cover flex flex-col items-center justify-center w-[90%] sm:w-[300px] md:w-[350px] lg:w-[400px] text-center"
+            className="bg-white shadow-lg p-6 mx-6 sm:mx-10 md:mx-12 lg:mx-16 xl:mx-20 object-cover flex flex-col items-center justify-center w-[300px] md:w-[350px] lg:w-[400px] text-center"
             data-aos="fade-up"
           >
             <img
               src={photo}
               alt={name}
               className="w-24 h-24 mt-10 rounded-full mb-4 shadow-lg"
+              data-aos="zoom-in"
             />
             <h3 className="text-lg sm:text-xl font-bold mb-2">{name}</h3>
             <img

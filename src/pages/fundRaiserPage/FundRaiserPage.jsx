@@ -1,5 +1,5 @@
 import axios from "axios";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 import { FaSearch } from "react-icons/fa";
 import AOS from "aos";
@@ -8,6 +8,10 @@ import "aos/dist/aos.css"; // Import AOS styles
 const FundRaiserpage = () => {
   const [fundraisers, setFundraisers] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [searchValue, setSearchValue] = useState("");
+  const [selectValue, setSelectValue] = useState("");
+  const searchRef = useRef(null);
+  const selectRef = useRef(null);
 
   useEffect(() => {
     // Initialize AOS
@@ -21,7 +25,7 @@ const FundRaiserpage = () => {
     const fetchFundraisers = async () => {
       try {
         const response = await axios.get(
-          "http://localhost:4000/api/fundraisers"
+          `http://localhost:4000/api/fundraisers?search=${searchValue}&sort=${selectValue}`
         );
         // console.log(response.data);
         setFundraisers(response.data.data);
@@ -32,7 +36,7 @@ const FundRaiserpage = () => {
       }
     };
     fetchFundraisers();
-  }, []);
+  }, [searchValue, selectValue]);
 
   // Spinner for Loading State
   if (loading) {
@@ -46,13 +50,21 @@ const FundRaiserpage = () => {
     );
   }
 
+  const handleSearch = () => {
+    setSearchValue(searchRef.current.value);
+  };
+
+  const handleSelect = () => {
+    setSelectValue(selectRef.current.value);
+  };
+
   return (
-    <div className="max-w-[1600px] mx-auto bg-gray-50 px-4 py-8">
+    <div className="max-w-[1600px] mx-auto">
       {/* Banner Section */}
       <div className="relative mb-10" data-aos="zoom-in">
         <img
           src="https://t4.ftcdn.net/jpg/06/49/97/85/360_F_649978563_zFoVsTGtWXzaKlf4XQre1iF4DJzBZDdm.jpg"
-          className=" w-full h-[60vh] md:h-[60vh] object-cover rounded-none shadow-lg"
+          className=" w-full h-[400px] object-cover rounded-none shadow-lg"
         />
         {/* opacity for shade */}
         <div className="absolute inset-0 flex flex-col justify-center items-center bg-black bg-opacity-40 text-white">
@@ -76,11 +88,15 @@ const FundRaiserpage = () => {
             {/* Search input */}
             <div className="relative w-full rounded-md">
               <input
+                ref={searchRef}
                 type="text"
                 placeholder="Search for a donation category..."
-                className="w-full py-4 px-4 border border-gray-300  focus:outline-none focus:ring-2 focus:ring-green-500 rounded-sm"
+                className="w-full py-3 sm:py-4 px-3 sm:px-3 rounded-sm border border-gray-300  focus:outline-none focus:ring-2 focus:ring-green-500"
               />
-              <span className="absolute inset-y-0 right-0 flex items-center p-6 border border-spacing-1 text-gray-600 rounded-sm cursor-pointer">
+              <span
+                onClick={handleSearch}
+                className="absolute inset-y-0 right-0 flex items-center p-6 border border-spacing-1 text-gray-600 rounded-sm cursor-pointer"
+              >
                 {/* Search Icon */}
                 <FaSearch />
               </span>
@@ -88,10 +104,14 @@ const FundRaiserpage = () => {
 
             {/* Filter Bar */}
             <div className="flex items-center rounded-sm">
-              <select className="p-4 border border-gray-300 rounded-sm focus:outline-none focus:ring-2 focus:ring-green-500">
+              <select
+                onChange={handleSelect}
+                ref={selectRef}
+                className="p-4 rounded-sm  border border-gray-300 focus:outline-none focus:ring-2 focus:ring-green-500"
+              >
                 <option value="">Filter by Amount</option>
-                <option value="low">Low to High</option>
-                <option value="high">High to Low</option>
+                <option value="LowToHigh">Low to High</option>
+                <option value="HighToLow">High to Low</option>
               </select>
             </div>
           </div>
@@ -116,7 +136,7 @@ const FundRaiserpage = () => {
       </div>
 
       {/* Fundraising Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8 ">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8 py-10 ">
         {fundraisers.map((fundraiser, index) => (
           <div
             key={fundraiser.id}

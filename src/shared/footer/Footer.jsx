@@ -8,7 +8,12 @@ const Footer = () => {
       <div className="max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8 mb-10">
           {/* Logo Section */}
-          <div className="pb-8">
+          <div className="pb-4">
+            <img
+              src={navlogo}
+              alt="Logo"
+              className="h-24 w-24 object-contain border border-green-400 rounded-full "
+            />
             <a
               href="/"
               className="font-bold mb-4 text-3xl text-center underline decoration-gray-500 decoration-2 text-neutral-500"
@@ -21,7 +26,7 @@ const Footer = () => {
           {/* Links Section */}
           <div>
             <h3 className="text-xl font-bold mb-4">Quick Links</h3>
-            <ul>
+            <ul className="">
               <li>
                 <a href="/" className="text-gray-400 hover:text-white">
                   Home
@@ -50,7 +55,7 @@ const Footer = () => {
                   href="/raising-fund"
                   className="text-gray-400 hover:text-white"
                 >
-                  Raising Fund
+                  Fund Raiser
                 </a>
               </li>
             </ul>
@@ -121,7 +126,11 @@ const Footer = () => {
 
         {/* Copyright Notice */}
         <div className="border-t border-green-700 pt-4 text-center text-gray-400">
-          <p>© 2024 GiveHub. All rights reserved.</p>
+          <p>
+            © 2024 Generosity
+            <span className="text-green-500 font-bold text-xl">Hub</span>. All
+            rights reserved.
+          </p>
         </div>
       </div>
     </div>

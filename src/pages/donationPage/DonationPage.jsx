@@ -1,8 +1,8 @@
 import axios from "axios";
-import React, { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import toast from "react-hot-toast";
 import { Link } from "react-router";
-import useAuthProvider from "../../utils/authProvider/AuthProvider";
+// import useAuthProvider from "../../utils/authProvider/AuthProvider";
 import AOS from "aos";
 import "aos/dist/aos.css"; // Import AOS styles
 import { FaSearch } from "react-icons/fa";
@@ -10,9 +10,12 @@ import { FaSearch } from "react-icons/fa";
 const DonationPage = () => {
   const [donations, setDonations] = useState([]);
   const [loading, setLoading] = useState(true);
-  const { user } = useAuthProvider();
-  console.log("This is from donation page:", user);
-
+  const [searchValue, setSearchValue] = useState("");
+  const [selectValue, setSelectValue] = useState("");
+  // const { user } = useAuthProvider();
+  // console.log("This is from donation page:", user);
+  const searchRef = useRef(null);
+  const selectRef = useRef(null);
   useEffect(() => {
     // Initialize AOS
     AOS.init({
@@ -24,7 +27,9 @@ const DonationPage = () => {
 
     const fetchDonations = async () => {
       try {
-        const response = await axios.get("http://localhost:4000/api/donations");
+        const response = await axios.get(
+          `http://localhost:4000/api/donations?search=${searchValue}&sort=${selectValue}`
+        );
         setDonations(response.data.data);
         // toast.success("Retrieved all donations successfully!");
         setLoading(false);
@@ -35,7 +40,7 @@ const DonationPage = () => {
       }
     };
     fetchDonations();
-  }, []);
+  }, [searchValue, selectValue]);
 
   // Spinner for Loading State
   if (loading) {
@@ -48,6 +53,18 @@ const DonationPage = () => {
       </div>
     );
   }
+
+  const handleSearch = () => {
+    // console.log(searchRef.current.value);
+    setSearchValue(searchRef.current.value);
+  };
+
+  const handleSelect = () => {
+    // console.log(selectRef.current.value);
+    setSelectValue(selectRef.current.value);
+  };
+
+  console.log(searchValue, selectValue);
   return (
     <div className="max-w-[1600px] mx-auto ">
       {/* Banner Section */}
@@ -60,25 +77,35 @@ const DonationPage = () => {
         {/* opacity for shade */}
         <div className="absolute inset-0 flex flex-col justify-center items-center bg-black bg-opacity-40 text-white">
           {/* text */}
-          <h2 className="text-5xl font-bold mb-4" data-aos="zoom-in">
+          <h2
+            className="text-2xl lg:text-5xl font-bold mb-4"
+            data-aos="zoom-in"
+          >
             Make a Difference Today
           </h2>
-          <p className="text-lg" data-aos="zoom-in">
+          <p className=" text-md lg:text-lg" data-aos="zoom-in">
             Your generosity can change lives.
           </p>
         </div>
 
         {/* Add the search input and filter bar */}
-        <div className="absolute top-4/3 left-1/2 transform -translate-x-1/2 -translate-y-1/2 max-w-[1120px] w-full bg-black flex justify-center items-center p-14 rounded-sm  shadow-lg">
-          <div className="flex w-full space-x-4" data-aos="zoom-in">
+        <div className="absolute top-4/3 left-1/2 transform -translate-x-1/2 -translate-y-1/2 max-w-[1120px] w-full bg-black flex  justify-center items-center p-14 rounded-sm  shadow-lg">
+          <div
+            className="flex items-center justify-center lg:flex-row flex-col gap-10 lg:gap-0  w-full space-x-4"
+            data-aos="zoom-in"
+          >
             {/* Search input */}
             <div className="relative w-full rounded-sm">
               <input
+                ref={searchRef}
                 type="text"
-                placeholder="Search for a donation category..."
-                className="w-full py-4 px-4 rounded-sm border border-gray-300  focus:outline-none focus:ring-2 focus:ring-green-500"
+                placeholder="Search for a donation ..."
+                className="w-full py-3 sm:py-4 px-3 sm:px-3  rounded-sm border border-gray-300  focus:outline-none focus:ring-2 focus:ring-green-500"
               />
-              <span className="absolute inset-y-0 right-0 flex items-center p-6 border border-spacing-1 text-gray-600 rounded-sm cursor-pointer">
+              <span
+                onClick={handleSearch}
+                className="absolute inset-y-0 right-0 flex items-center p-6 border border-spacing-1 text-white lg:text-gray-600 lg:bg-transparent bg-green-500 rounded-sm cursor-pointer"
+              >
                 {/* Search Icon */}
                 <FaSearch />
               </span>
@@ -86,17 +113,21 @@ const DonationPage = () => {
 
             {/* Filter Bar */}
             <div className="flex items-center ">
-              <select className="p-4 rounded-sm  border border-gray-300 focus:outline-none focus:ring-2 focus:ring-green-500">
+              <select
+                ref={selectRef}
+                onChange={handleSelect}
+                className="p-4 rounded-sm  border border-gray-300 focus:outline-none focus:ring-2 focus:ring-green-500"
+              >
                 <option value="">Filter by Amount</option>
-                <option value="low">Low to High</option>
-                <option value="high">High to Low</option>
+                <option value="LowToHigh">Low to High</option>
+                <option value="HighToLow">High to Low</option>
               </select>
             </div>
           </div>
         </div>
       </div>
       {/* Introduction Section */}
-      <div className="max-w-[1440px] mx-auto pt-40">
+      <div className="max-w-[1440px] mx-auto pt-40 ">
         <div className="text-center mb-12" data-aos="zoom-in">
           <h2 className="text-4xl font-bold text-gray-800 pt-4">
             Explore Our Featured Donation Campaigns
@@ -108,11 +139,11 @@ const DonationPage = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8 py-10">
           {donations.map((donation, index) => (
             <div
               key={donation.id}
-              className="bg-white shadow-lg overflow-hidden flex flex-col transition-transform transform rounded-sm hover:scale-105"
+              className="bg-white pb-30 shadow-lg overflow-hidden flex flex-col transition-transform transform rounded-sm hover:scale-105"
               data-aos={
                 (index + 1) % 4 === 1 || (index + 1) % 4 === 2
                   ? "fade-right"
@@ -131,13 +162,13 @@ const DonationPage = () => {
                 />
               </figure>
               {/* Content */}
-              <div className="flex-grow p-4 flex flex-col">
+              <div className="flex-grow p-4 flex flex-col pb-30">
                 {/* title */}
                 <h3 className="text-xl font-bold text-gray-800 mb-2">
                   {donation.title}
                 </h3>
                 {/* description */}
-                <p className="text-gray-600 flex-grow mt-2 line-clamp-3">
+                <p className="text-gray-600 flex-grow mt-2 line-clamp-2">
                   {donation.description}
                 </p>
                 {/*Amount */}
@@ -150,7 +181,7 @@ const DonationPage = () => {
                   </p>
                 </div>
                 {/* category */}
-                <div className="mt-4 text-gray-500 text-sm font-medium">
+                <div className=" text-gray-500 text-sm font-medium">
                   <span className="text-lg font-bold">{donation.category}</span>
                 </div>
                 {/* button */}
