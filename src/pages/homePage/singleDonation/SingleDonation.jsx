@@ -2,7 +2,7 @@ import axios from "axios";
 import React, { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import { useParams } from "react-router";
-import useAuthProvider from "../../../utils/authProvider/temp";
+import useAuthProvider from "../../../utils/authProvider/AuthProvider";
 
 const SingleDonation = () => {
   const { user } = useAuthProvider();

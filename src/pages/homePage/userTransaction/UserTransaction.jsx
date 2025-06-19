@@ -1,7 +1,8 @@
 import axios from "axios";
 import React, { useEffect, useState } from "react";
-import useAuthProvider from "../../../utils/authProvider/AuthProvider";
+
 import { useParams } from "react-router";
+import useAuthProvider from "../../../utils/authProvider/AuthProvider";
 
 const UserTransaction = () => {
   const { user, loading } = useAuthProvider();
