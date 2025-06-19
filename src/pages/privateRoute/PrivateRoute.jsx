@@ -1,6 +1,6 @@
 import React from "react";
-import useAuthProvider from "../../utils/authProvider/AuthProvider";
 import { Navigate } from "react-router";
+import useAuthProvider from "../../utils/authProvider/AuthProvider";
 
 const PrivateRoute = ({ element, allowedRole }) => {
   const { user, loading } = useAuthProvider();

@@ -2,7 +2,6 @@ import axios from "axios";
 import { useEffect, useRef, useState } from "react";
 import toast from "react-hot-toast";
 import { Link } from "react-router";
-// import useAuthProvider from "../../utils/authProvider/AuthProvider";
 import AOS from "aos";
 import "aos/dist/aos.css"; // Import AOS styles
 import { FaSearch } from "react-icons/fa";
@@ -12,8 +11,6 @@ const DonationPage = () => {
   const [loading, setLoading] = useState(true);
   const [searchValue, setSearchValue] = useState("");
   const [selectValue, setSelectValue] = useState("");
-  // const { user } = useAuthProvider();
-  // console.log("This is from donation page:", user);
   const searchRef = useRef(null);
   const selectRef = useRef(null);
   useEffect(() => {

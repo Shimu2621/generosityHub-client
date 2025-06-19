@@ -1,8 +1,8 @@
 import React from "react";
 import { Link, NavLink, useNavigate } from "react-router";
 import navlogo from "../../../public/images/navbarlogo/navlogo1.png";
-import useAuthProvider from "../../utils/authProvider/AuthProvider";
 import toast from "react-hot-toast";
+import useAuthProvider from "../../utils/authProvider/AuthProvider";
 
 const Navbar = () => {
   const navigate = useNavigate();
