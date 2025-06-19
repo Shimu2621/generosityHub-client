@@ -1,8 +1,8 @@
 import axios from "axios";
 import React, { useEffect, useState } from "react";
 import toast from "react-hot-toast";
-import useAuthProvider from "../../../utils/authProvider/AuthProvider";
 import { useParams } from "react-router";
+import useAuthProvider from "../../../utils/authProvider/authProvider";
 
 const SingleFundraiser = () => {
   const { user } = useAuthProvider();
