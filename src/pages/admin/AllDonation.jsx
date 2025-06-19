@@ -9,7 +9,9 @@ const AllDonation = () => {
   useEffect(() => {
     const fetchDonations = async () => {
       try {
-        const response = await axios.get("http://localhost:4000/api/donations");
+        const response = await axios.get(
+          "https://generosityhub-server.vercel.app/api/donations"
+        );
         setDonations(response.data.data);
         setLoading(false);
       } catch (error) {
@@ -23,7 +25,7 @@ const AllDonation = () => {
   const handleDelete = async (id) => {
     try {
       const response = await axios.delete(
-        `http://localhost:4000/api/donations/${id}`
+        `https://generosityhub-server.vercel.app/api/donations/${id}`
       );
       // console.log(response);
       setDonations(donations.filter((donation) => donation._id !== id));
@@ -62,7 +64,7 @@ const AllDonation = () => {
             </th>
             <th className="border border-black px-4 py-2">Thumbnail</th>
             <th className="border  border-black px-4 py-2">Title</th>
-            <th className="border  border-black px-4 py-2">description</th>
+            {/* <th className="border  border-black px-4 py-2">description</th> */}
             <th className="border  border-black px-4 py-2">Amount</th>
             <th className="border  border-black px-4 py-2">Category</th>
             <th className="border  border-black px-4 py-2">Actions</th>

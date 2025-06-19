@@ -27,7 +27,10 @@ const CreateFundraiser = () => {
     };
     console.log(values);
     await axios
-      .post("http://localhost:4000/api/create-fundraiser", values)
+      .post(
+        "https://generosityhub-server.vercel.app/api/create-fundraiser",
+        values
+      )
       .then((response) => {
         toast.success("fundraiser created successfully");
         console.log("Response:", response.data);

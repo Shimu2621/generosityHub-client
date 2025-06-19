@@ -11,7 +11,7 @@ const AllTransactions = () => {
     const fetchTransactions = async () => {
       try {
         const response = await axios.get(
-          "http://localhost:4000/api/all-transactions"
+          "https://generosityhub-server.vercel.app/api/all-transactions"
         );
         setTransactions(response.data.data); // Assuming the data is in response.data.data
         setLoading(false);

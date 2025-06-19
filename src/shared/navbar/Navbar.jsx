@@ -196,9 +196,11 @@ const Navbar = () => {
         //     />
         //   </svg>
         // </button>
-        <button className="lg:btn btn-sm btn-green text-white px-3 sm:px-1 lg:px-4 py-1 lg:py-2 bg-gradient-to-r from-green-500 to-green-900  font-bold rounded-lg shadow-lg hover:shadow-green-500/50 transition-shadow">
-          Join Us <span className="ml-2">❤️</span>
-        </button>
+        <Link to="/login">
+          <button className="lg:btn btn-sm btn-green text-white px-3 sm:px-1 lg:px-4 py-1 lg:py-2 bg-gradient-to-r from-green-500 to-green-900  font-bold rounded-lg shadow-lg hover:shadow-green-500/50 transition-shadow">
+            Join Us <span className="ml-2">❤️</span>
+          </button>
+        </Link>
       )}
     </div>
   );

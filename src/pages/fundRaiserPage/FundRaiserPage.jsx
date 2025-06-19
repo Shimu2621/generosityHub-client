@@ -25,7 +25,7 @@ const FundRaiserpage = () => {
     const fetchFundraisers = async () => {
       try {
         const response = await axios.get(
-          `http://localhost:4000/api/fundraisers?search=${searchValue}&sort=${selectValue}`
+          `https://generosityhub-server.vercel.app/api/fundraisers?search=${searchValue}&sort=${selectValue}`
         );
         // console.log(response.data);
         setFundraisers(response.data.data);

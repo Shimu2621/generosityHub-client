@@ -13,7 +13,9 @@ const AllUsers = () => {
   useEffect(() => {
     const fetchUsers = async () => {
       try {
-        const response = await axios.get("http://localhost:4000/api/users");
+        const response = await axios.get(
+          "https://generosityhub-server.vercel.app/api/users"
+        );
         console.log(response);
         setUsers(response.data.data);
         setLoading(false);
@@ -31,7 +33,7 @@ const AllUsers = () => {
     console.log(id);
     try {
       const response = await axios.put(
-        `http://localhost:4000/api/users/${id}`,
+        `https://generosityhub-server.vercel.app/api/users/${id}`,
         { role: newRole } //the payload sent to the server to update the role
       );
       console.log("response:", response);

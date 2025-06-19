@@ -31,7 +31,7 @@ const UpdateDonation = () => {
     const fetchDonation = async () => {
       try {
         const response = await axios.get(
-          `http://localhost:4000/api/donations/${id}`
+          `https://generosityhub-server.vercel.app/api/donations/${id}`
         );
         console.log("response here:", response);
         setDonation(response.data.data);
@@ -51,7 +51,7 @@ const UpdateDonation = () => {
     console.log(values);
     try {
       const response = await axios.put(
-        `http://localhost:4000/api/donations/${id}`,
+        `https://generosityhub-server.vercel.app/api/donations/${id}`,
         values
       );
       console.log("Donation Updated successfully:", response);

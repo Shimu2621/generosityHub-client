@@ -28,7 +28,7 @@ const Register = () => {
     console.log(newUser);
 
     await axios
-      .post("http://localhost:4000/api/signup", newUser)
+      .post("https://generosityhub-server.vercel.app/api/signup", newUser)
       .then((response) => {
         // console.log(response);
         navigate("/login");

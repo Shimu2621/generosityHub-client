@@ -22,7 +22,10 @@ const DonationSchema = Yup.object().shape({
 const CreateDonation = () => {
   const handleSubmit = (values) => {
     axios
-      .post("http://localhost:4000/api/create-donation", values)
+      .post(
+        "https://generosityhub-server.vercel.app/api/create-donation",
+        values
+      )
       .then((response) => {
         toast.success("Donation created successfully");
         console.log("Response:", response.data);

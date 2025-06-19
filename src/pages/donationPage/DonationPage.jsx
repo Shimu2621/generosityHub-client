@@ -28,7 +28,7 @@ const DonationPage = () => {
     const fetchDonations = async () => {
       try {
         const response = await axios.get(
-          `http://localhost:4000/api/donations?search=${searchValue}&sort=${selectValue}`
+          `https://generosityhub-server.vercel.app/api/donations?search=${searchValue}&sort=${selectValue}`
         );
         setDonations(response.data.data);
         // toast.success("Retrieved all donations successfully!");
