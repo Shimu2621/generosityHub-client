@@ -1,4 +1,4 @@
-import React from "react";
+/* eslint-disable react/prop-types */
 import { Navigate } from "react-router";
 import useAuthProvider from "../../utils/authProvider/AuthProvider";
 

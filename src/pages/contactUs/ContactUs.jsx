@@ -1,5 +1,5 @@
 import Lottie from "lottie-react";
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 import contactanimation from "../../../public/contactUs-animation.json";
 import AOS from "aos";
 import "aos/dist/aos.css";
@@ -55,8 +55,8 @@ const ContactUs = () => {
           data-aos="fade-up"
           data-aos-delay="300"
         >
-          Have a question or feedback? Fill out the form below, and we'll get
-          back to you.
+          Have a question or feedback? Fill out the form below, and we&rsquo;ll
+          get back to you.
         </p>
 
         {/* Contact page section */}

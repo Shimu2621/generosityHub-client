@@ -1,4 +1,3 @@
-import React from "react";
 import erroranimation from "../../../public/error-page.json";
 import Lottie from "lottie-react";
 import { Link } from "react-router";
@@ -8,7 +7,7 @@ const ErrorPage = () => {
     <div className="text-center py-10">
       <h2 className="text-5xl font-bold text-teal-500">Page Not Found</h2>
       <p className="text-lg text-gray-500 font-semibold mt-4">
-        Oops! The page you're looking for doesn't exist.
+        Oops! The page you&rsquo;re looking for doesn&rsquo;t exist.
       </p>
       <div className="relative  w-full h-[500px] mx-auto">
         <Lottie

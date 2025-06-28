@@ -1,6 +1,6 @@
-import React, { useEffect } from "react";
 import AOS from "aos";
 import "aos/dist/aos.css";
+import { useEffect } from "react";
 
 const OurGallery = () => {
   useEffect(() => {
@@ -19,9 +19,9 @@ const OurGallery = () => {
           Our Gallery is a collection of impactful moments
         </h3>
         <p className="pb-4 text-xs sm:text-sm md:text-md lg:text-lg text-gray-500 font-semibold">
-          "Our Gallery" showcases a collection of impactful moments captured
-          through the lens of generosity and compassion. Each <br /> image tells
-          a unique story about through acts of kindness.
+          &rdquo;Our Gallery&rdquo; showcases a collection of impactful moments
+          captured through the lens of generosity and compassion. Each <br />{" "}
+          image tells a unique story about through acts of kindness.
         </p>
       </div>
       <div className="gallery-container mx-auto grid grid-cols-2 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-4 p-4 overflow-y-auto">

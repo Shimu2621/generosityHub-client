@@ -1,4 +1,3 @@
-import React from "react";
 import { Link, NavLink, useNavigate } from "react-router";
 import navlogo from "../../../public/images/navbarlogo/navlogo1.png";
 import toast from "react-hot-toast";

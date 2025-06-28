@@ -1,9 +1,10 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import axios from "axios";
 import Lottie from "lottie-react";
 import loginanimation from "../../../public/login-page.json";
 import { useNavigate } from "react-router";
 import { EyeIcon, EyeSlashIcon } from "@heroicons/react/24/outline";
+import toast from "react-hot-toast";
 
 const Login = () => {
   const [showPassword, setShowPassword] = useState(false);
@@ -15,16 +16,42 @@ const Login = () => {
     const password = form.password.value;
     const user = { email, password };
 
+    // try {
+    //   const response = await axios.post(
+    //     "https://generosityhub-server.vercel.app/api/signin",
+    //     user,
+    //     { withCredentials: true }
+    //   );
+    //   console.log("Response: ", response.data);
+    //   navigate("/");
+    // } catch (error) {
+    //   console.error("Error: ", error.response?.data || error.message);
+    // }
+
     try {
       const response = await axios.post(
         "https://generosityhub-server.vercel.app/api/signin",
         user,
         { withCredentials: true }
       );
-      console.log("Response: ", response.data);
+
+      // Get token and user
+      const token = response.data?.data?.token;
+      const userData = response.data?.data?.user;
+
+      console.log("Token:", token);
+      console.log("User:", userData);
+      toast.success("Login successful!");
+
+      // Optionally save to localStorage
+      localStorage.setItem("accessToken", token);
+      localStorage.setItem("user", JSON.stringify(userData));
+
+      // Navigate
       navigate("/");
     } catch (error) {
       console.error("Error: ", error.response?.data || error.message);
+      toast.error(error.response?.data?.message || "Login failed");
     }
   };
 
@@ -111,7 +138,7 @@ const Login = () => {
 
             {/* Signup Link */}
             <div className="mt-4 text-center text-sm text-gray-500">
-              Don't have an account?{" "}
+              Don&rsquo;t have an account?{" "}
               <a
                 href="/register"
                 className="text-green-600 font-bold hover:underline"

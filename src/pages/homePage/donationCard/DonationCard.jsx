@@ -1,8 +1,8 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import axios from "axios";
 import AOS from "aos";
 import "aos/dist/aos.css"; // AOS styles
-import toast from "react-hot-toast";
+// import toast from "react-hot-toast";
 import { Link } from "react-router";
 import "swiper/css"; // Import Swiper styles
 import "swiper/css/navigation";

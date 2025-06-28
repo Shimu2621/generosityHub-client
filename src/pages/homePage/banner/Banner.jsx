@@ -51,7 +51,7 @@ const Banner = () => {
               </p>
               <a
                 href={slider.buttonLink}
-                class=" inline-block mt-6 px-8 py-3 text-sm sm:text-md md:text-lg lg:text-xl bg-gradient-to-r from-green-500 to-green-900 text-white font-bold rounded-lg  shadow-lg hover:shadow-green-500/50 transition-shadow"
+                className=" inline-block mt-6 px-8 py-3 text-sm sm:text-md md:text-lg lg:text-xl bg-gradient-to-r from-green-500 to-green-900 text-white font-bold rounded-lg  shadow-lg hover:shadow-green-500/50 transition-shadow"
                 data-aos="fade-up"
                 data-aos-delay="300"
               >

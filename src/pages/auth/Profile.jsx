@@ -1,25 +1,24 @@
-import React, { useEffect, useState } from "react";
 import { CiEdit } from "react-icons/ci";
-import toast from "react-hot-toast";
-import axios from "axios";
+// import toast from "react-hot-toast";
+// import axios from "axios";
 import useAuthProvider from "../../utils/authProvider/AuthProvider";
 
 const Profile = () => {
   const { user, loading } = useAuthProvider();
-  const [userProfile, setUserProfile] = useState({
-    userName: "",
-    email: "",
-    userPhone: "",
-    address: {
-      street: "",
-      city: "",
-      zipCode: "",
-      country: "",
-    },
-    message: "",
-    userPhoto: "",
-  });
-  console.log("Address:", userProfile.address);
+  // const [userProfile, setUserProfile] = useState({
+  //   userName: "",
+  //   email: "",
+  //   userPhone: "",
+  //   address: {
+  //     street: "",
+  //     city: "",
+  //     zipCode: "",
+  //     country: "",
+  //   },
+  //   message: "",
+  //   userPhoto: "",
+  // });
+  // console.log("Address:", userProfile.address);
 
   // useEffect(() => {
   //   const fetchProfile = async () => {

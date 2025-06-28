@@ -1,5 +1,5 @@
 import Lottie from "lottie-react";
-import React, { useState } from "react";
+import { useState } from "react";
 import registeranimation from "../../../public/login-page.json";
 import axios from "axios";
 import { useNavigate } from "react-router";
@@ -30,7 +30,7 @@ const Register = () => {
     await axios
       .post("https://generosityhub-server.vercel.app/api/signup", newUser)
       .then((response) => {
-        // console.log(response);
+        console.log("Signup response:", response);
         navigate("/login");
         toast.success("You have Successfully Registered!");
       })
