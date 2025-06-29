@@ -6,7 +6,6 @@
 
 import { Card, CardContent } from "@/components/ui/card";
 import { Star } from "lucide-react";
-import Image from "next/image";
 import { Swiper, SwiperSlide } from "swiper/react";
 import {
   Autoplay,
@@ -200,7 +199,7 @@ export default function Testimonials() {
                     {/* Profile */}
                     <div className="flex items-center gap-4 mt-auto">
                       <div className="relative">
-                        <Image
+                        <img
                           src={testimonial.photo || "/placeholder.svg"}
                           alt={testimonial.name}
                           width={60}
