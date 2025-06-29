@@ -20,7 +20,7 @@ const SingleFundraiser = () => {
     const fetchSingleFundraiser = async () => {
       try {
         const response = await axios.get(
-          `https://generosityhub-server.vercel.app/api/fundraisers/${id}`
+          `https://generosity-hub-server.vercel.app/api/fundraisers/${id}`
         );
         setFundraiser(response.data.data);
         setLoading(false);
@@ -62,7 +62,7 @@ const SingleFundraiser = () => {
     // console.log(newTransaction);
     try {
       const response = await axios.post(
-        "https://generosityhub-server.vercel.app/api/create-transaction",
+        "https://generosity-hub-server.vercel.app/api/create-transaction",
         newTransaction
       );
       console.log(response);

@@ -23,7 +23,7 @@ const DonationCard = () => {
     const fetchDonations = async () => {
       try {
         const response = await axios.get(
-          "https://generosityhub-server.vercel.app/api/donations"
+          "https://generosity-hub-server.vercel.app/api/donations"
         );
         setDonations(response.data.data.slice(0, 4));
         setLoading(false);

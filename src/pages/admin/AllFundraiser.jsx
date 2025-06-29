@@ -10,7 +10,7 @@ const AllFundraiser = () => {
     const fetchFundRaiser = async () => {
       try {
         const response = await axios.get(
-          "https://generosityhub-server.vercel.app/api/fundraisers"
+          "https://generosity-hub-server.vercel.app/api/fundraisers"
         );
         setFundraisers(response.data.data);
         setLoading(false);
@@ -26,7 +26,7 @@ const AllFundraiser = () => {
   const handleDelete = async (id) => {
     try {
       const response = await axios.delete(
-        `https://generosityhub-server.vercel.app/api/fundraisers/${id}`
+        `https://generosity-hub-server.vercel.app/api/fundraisers/${id}`
       );
       console.log(response);
       setFundraisers(fundraisers.filter((fundraiser) => fundraiser._id !== id));

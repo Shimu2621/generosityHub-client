@@ -18,7 +18,7 @@ const Login = () => {
 
     // try {
     //   const response = await axios.post(
-    //     "https://generosityhub-server.vercel.app/api/signin",
+    //     "https://generosity-hub-server.vercel.app/api/signin",
     //     user,
     //     { withCredentials: true }
     //   );
@@ -30,7 +30,7 @@ const Login = () => {
 
     try {
       const response = await axios.post(
-        "https://generosityhub-server.vercel.app/api/signin",
+        "https://generosity-hub-server.vercel.app/api/signin",
         user,
         { withCredentials: true }
       );

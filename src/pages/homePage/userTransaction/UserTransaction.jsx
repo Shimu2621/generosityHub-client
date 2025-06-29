@@ -14,7 +14,7 @@ const UserTransaction = () => {
     const fetchTransactions = async () => {
       try {
         const response = await axios.get(
-          `https://generosityhub-server.vercel.app/api/allTransaction/${user.id}`
+          `https://generosity-hub-server.vercel.app/api/allTransaction/${user.id}`
         );
         setTransactions(response.data.data);
       } catch (error) {

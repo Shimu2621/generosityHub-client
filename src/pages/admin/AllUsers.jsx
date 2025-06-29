@@ -14,7 +14,7 @@ const AllUsers = () => {
     const fetchUsers = async () => {
       try {
         const response = await axios.get(
-          "https://generosityhub-server.vercel.app/api/users"
+          "https://generosity-hub-server.vercel.app/api/users"
         );
         console.log(response);
         setUsers(response.data.data);
@@ -33,7 +33,7 @@ const AllUsers = () => {
     console.log(id);
     try {
       const response = await axios.put(
-        `https://generosityhub-server.vercel.app/api/users/${id}`,
+        `https://generosity-hub-server.vercel.app/api/users/${id}`,
         { role: newRole } //the payload sent to the server to update the role
       );
       console.log("response:", response);

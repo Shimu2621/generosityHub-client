@@ -25,7 +25,7 @@ const Profile = () => {
   //     if (!user?.id) return; // Ensure user.id exists before making the request
   //     try {
   //       const response = await axios.get(
-  //         `https://generosityhub-server.vercel.app/api/get-user/${user.id}`
+  //         `https://generosity-hub-server.vercel.app/api/get-user/${user.id}`
   //       );
   //       console.log("Get user:", response);
   //       setUserProfile(response.data);
@@ -55,7 +55,7 @@ const Profile = () => {
   //   e.preventDefault();
   //   try {
   //     const response = await axios.put(
-  //       `https://generosityhub-server.vercel.app/api/users/${user.id}`
+  //       `https://generosity-hub-server.vercel.app/api/users/${user.id}`
   //     );
   //     console.log("Update User:", response);
   //     setUserProfile(response.data);

@@ -23,7 +23,7 @@ const CreateDonation = () => {
   const handleSubmit = (values) => {
     axios
       .post(
-        "https://generosityhub-server.vercel.app/api/create-donation",
+        "https://generosity-hub-server.vercel.app/api/create-donation",
         values
       )
       .then((response) => {
