@@ -1,27 +1,24 @@
 /* eslint-disable react/no-unknown-property */
+/* eslint-disable react/prop-types */
 "use client";
 
-import { useRef } from "react";
+import { Card, CardContent } from "@/components/ui/card";
+import { Star } from "lucide-react";
+import Image from "next/image";
 import { Swiper, SwiperSlide } from "swiper/react";
 import {
-  Navigation,
-  Pagination,
   Autoplay,
+  Pagination,
+  Navigation,
   EffectCoverflow,
 } from "swiper/modules";
-import { Quote, Star, ChevronLeft, ChevronRight } from "lucide-react";
-import { Card, CardContent } from "@/components/ui/card";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Button } from "@/components/ui/button";
-import PropTypes from "prop-types";
 
 // Import Swiper styles
 import "swiper/css";
-import "swiper/css/navigation";
 import "swiper/css/pagination";
+import "swiper/css/navigation";
 import "swiper/css/effect-coverflow";
 
-// Sample testimonials data
 const testimonials = [
   {
     id: 1,
@@ -91,133 +88,74 @@ const testimonials = [
   },
 ];
 
-const TestimonialCard = ({ testimonial }) => {
+function StarRating({ rating }) {
   return (
-    <Card className="h-full bg-white border-0 shadow-lg hover:shadow-xl transition-all duration-300 group">
-      <CardContent className="p-8 h-full flex flex-col">
-        {/* Quote Icon */}
-        <div className="mb-6">
-          <Quote className="w-10 h-10 text-green-700 fill-green-500 opacity-20 group-hover:opacity-40 transition-opacity" />
-        </div>
+    <div className="flex gap-1">
+      {[...Array(5)].map((_, i) => (
+        <Star
+          key={i}
+          className={`w-4 h-4 ${
+            i < rating ? "fill-yellow-400 text-yellow-400" : "text-gray-300"
+          }`}
+        />
+      ))}
+    </div>
+  );
+}
 
-        {/* Quote Text */}
-        <blockquote className="text-gray-700 text-lg leading-relaxed mb-8 flex-grow">
-          &rsquo;{testimonial.quote}&rsquo;
-        </blockquote>
+export default function Testimonials() {
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-gray-100 py-16 px-4">
+      <div className="max-w-7xl mx-auto">
+        {/* Header Section */}
+        <div className="text-center mb-16 relative">
+          {/* Large Beautiful Quotation Marks */}
+          <div className="absolute -top-8 left-1/2 transform -translate-x-1/2 -z-10">
+            <div className="text-[200px] md:text-[300px] font-serif text-transparent bg-gradient-to-br from-blue-200 via-purple-200 to-pink-200 bg-clip-text opacity-30 leading-none select-none">
+              &rdquo;
+            </div>
+          </div>
 
-        {/* Rating */}
-        <div className="flex gap-1 mb-6">
-          {[...Array(testimonial.rating)].map((_, i) => (
-            <Star key={i} className="w-5 h-5 fill-yellow-400 text-yellow-400" />
-          ))}
-        </div>
-
-        {/* Author Info */}
-        <div className="flex items-center gap-4">
-          <Avatar className="w-16 h-16 ring-2 ring-gray-100">
-            <AvatarImage
-              src={testimonial.photo || "/placeholder.svg"}
-              alt={testimonial.name}
-            />
-            <AvatarFallback className="bg-gradient-to-br from-green-500 to-green-700 text-white font-semibold text-lg">
-              {testimonial.name
-                .split(" ")
-                .map((n) => n[0])
-                .join("")}
-            </AvatarFallback>
-          </Avatar>
-          <div>
-            <h4 className="font-bold text-gray-900 text-lg mb-1">
-              {testimonial.name}
-            </h4>
-            <p className="text-gray-600 text-sm">{testimonial.role}</p>
-            <p className="text-green-600 text-sm font-semibold">
-              {testimonial.company}
-            </p>
+          <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4 relative z-10">
+            What Our Clients Say
+          </h1>
+          <p className="text-xl text-gray-600 max-w-3xl mx-auto relative z-10">
+            Don&rdquo;t just take our word for it. Here&rdquo;s what industry
+            leaders have to say about their experience working with us.
+          </p>
+          <div className="mt-8 flex justify-center items-center gap-2 relative z-10">
+            <StarRating rating={5} />
+            <span className="text-sm text-gray-600 ml-2">
+              Based on 500+ reviews
+            </span>
           </div>
         </div>
-      </CardContent>
-    </Card>
-  );
-};
 
-TestimonialCard.propTypes = {
-  testimonial: PropTypes.shape({
-    id: PropTypes.number.isRequired,
-    name: PropTypes.string.isRequired,
-    role: PropTypes.string.isRequired,
-    company: PropTypes.string.isRequired,
-    photo: PropTypes.string,
-    quote: PropTypes.string.isRequired,
-    rating: PropTypes.number.isRequired,
-  }).isRequired,
-};
-
-const Testimonials = () => {
-  const prevRef = useRef(null);
-  const nextRef = useRef(null);
-
-  return (
-    <section className="py-20 bg-gray-100 relative overflow-hidden">
-      {/* Custom CSS for green pagination dots */}
-      <style jsx>{`
-        .green-pagination .swiper-pagination-bullet {
-          background-color: #10b981 !important;
-          opacity: 0.3 !important;
-        }
-        .green-pagination .swiper-pagination-bullet-active {
-          background-color: #059669 !important;
-          opacity: 1 !important;
-        }
-      `}</style>
-
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 relative">
-        {/* Header */}
-        <div className="text-center mb-16">
-          <h1
-            className="text-green-700 text-sm sm:text-md md:text-lg lg:text-xl mb-4 font-semibold italic"
-            data-aos="zoom-in"
-          >
-            Our Customer Stories
-          </h1>
-          <h2 className="text-4xl sm:text-5xl lg:text-4xl font-bold text-gray-900 mb-3">
-            Loved by{" "}
-            <span className="bg-gradient-to-r from-green-600 to-green-950 bg-clip-text text-transparent">
-              thousands
-            </span>
-          </h2>
-          <p className="pb-4 text-xs sm:text-sm md:text-md lg:text-lg text-gray-500 font-semibold">
-            See what our customers have to say about their experience working
-            with us. Real stories <br /> from real people who&rsquo;ve
-            transformed their business.
-          </p>
-        </div>
-
-        {/* Testimonials Slider */}
-        <div className="relative">
+        {/* Swiper Testimonials Slider */}
+        <div className="relative mb-16">
           <Swiper
-            modules={[Navigation, Pagination, Autoplay, EffectCoverflow]}
+            modules={[Autoplay, Pagination, Navigation, EffectCoverflow]}
             spaceBetween={30}
-            loop={true}
             slidesPerView={1}
-            navigation={{
-              prevEl: prevRef.current,
-              nextEl: nextRef.current,
+            centeredSlides={true}
+            autoplay={{
+              delay: 3000,
+              disableOnInteraction: false,
+              pauseOnMouseEnter: true,
             }}
+            loop={true}
             pagination={{
               clickable: true,
+              dynamicBullets: true,
             }}
-            autoplay={{
-              delay: 5000,
-              disableOnInteraction: false,
-            }}
+            navigation={true}
             effect="coverflow"
             coverflowEffect={{
-              rotate: 0,
+              rotate: 50,
               stretch: 0,
               depth: 100,
               modifier: 1,
-              slideShadows: false,
+              slideShadows: true,
             }}
             breakpoints={{
               640: {
@@ -233,40 +171,129 @@ const Testimonials = () => {
                 spaceBetween: 30,
               },
             }}
-            onBeforeInit={(swiper) => {
-              swiper.params.navigation.prevEl = prevRef.current;
-              swiper.params.navigation.nextEl = nextRef.current;
-            }}
-            className="green-pagination !pb-16"
+            className="testimonials-swiper"
           >
             {testimonials.map((testimonial) => (
-              <SwiperSlide key={testimonial.id} className="h-auto">
-                <TestimonialCard testimonial={testimonial} />
+              <SwiperSlide key={testimonial.id}>
+                <Card className="h-full hover:shadow-xl transition-all duration-300 hover:-translate-y-2 bg-white border-0 shadow-lg group mx-4">
+                  <CardContent className="p-8 h-full flex flex-col">
+                    {/* Beautiful Large Quote */}
+                    <div className="mb-6 relative flex-grow">
+                      <div className="absolute -top-4 -left-2 text-6xl font-serif text-transparent bg-gradient-to-br from-blue-400 via-purple-500 to-pink-500 bg-clip-text opacity-60 select-none">
+                        &rdquo;
+                      </div>
+                      <p className="text-gray-700 leading-relaxed italic pt-8 relative z-10 mb-4">
+                        {testimonial.quote}
+                      </p>
+                      <div className="absolute -bottom-2 -right-2 text-6xl font-serif text-transparent bg-gradient-to-br from-blue-400 via-purple-500 to-pink-500 bg-clip-text opacity-60 rotate-180 select-none">
+                        &rdquo;
+                      </div>
+                    </div>
+
+                    {/* Rating */}
+                    <div className="mb-6">
+                      <StarRating rating={testimonial.rating} />
+                    </div>
+
+                    {/* Profile */}
+                    <div className="flex items-center gap-4 mt-auto">
+                      <div className="relative">
+                        <Image
+                          src={testimonial.photo || "/placeholder.svg"}
+                          alt={testimonial.name}
+                          width={60}
+                          height={60}
+                          className="rounded-full object-cover ring-4 ring-white shadow-lg"
+                        />
+                      </div>
+                      <div>
+                        <h3 className="font-semibold text-gray-900 text-lg">
+                          {testimonial.name}
+                        </h3>
+                        <p className="text-gray-600 text-sm">
+                          {testimonial.role}
+                        </p>
+                        <p className="text-gray-500 text-sm font-medium">
+                          {testimonial.company}
+                        </p>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
               </SwiperSlide>
             ))}
           </Swiper>
+        </div>
 
-          {/* Custom Navigation Buttons */}
-          <Button
-            ref={prevRef}
-            variant="outline"
-            size="icon"
-            className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 z-10 w-12 h-12 rounded-full bg-white shadow-lg border-gray-200 hover:bg-gray-50 hover:shadow-xl transition-all duration-200"
-          >
-            <ChevronLeft className="w-5 h-5" />
-          </Button>
-          <Button
-            ref={nextRef}
-            variant="outline"
-            size="icon"
-            className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 z-10 w-12 h-12 rounded-full bg-white shadow-lg border-gray-200 hover:bg-gray-50 hover:shadow-xl transition-all duration-200"
-          >
-            <ChevronRight className="w-5 h-5" />
-          </Button>
+        {/* Call to Action */}
+        <div className="text-center">
+          <div className="bg-white rounded-2xl shadow-lg p-8 max-w-2xl mx-auto">
+            <h2 className="text-2xl font-bold text-gray-900 mb-4">
+              Ready to Join Our Success Stories?
+            </h2>
+            <p className="text-gray-600 mb-6">
+              Experience the same exceptional results that our clients rave
+              about.
+            </p>
+            <button className="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-8 rounded-lg transition-colors duration-200">
+              Get Started Today
+            </button>
+          </div>
         </div>
       </div>
-    </section>
-  );
-};
 
-export default Testimonials;
+      {/* Custom Swiper Styles */}
+      <style jsx global>{`
+        .testimonials-swiper {
+          padding: 50px 0;
+        }
+
+        .testimonials-swiper .swiper-pagination {
+          bottom: 10px;
+        }
+
+        .testimonials-swiper .swiper-pagination-bullet {
+          background: #3b82f6;
+          opacity: 0.3;
+        }
+
+        .testimonials-swiper .swiper-pagination-bullet-active {
+          opacity: 1;
+          background: #3b82f6;
+        }
+
+        .testimonials-swiper .swiper-button-next,
+        .testimonials-swiper .swiper-button-prev {
+          color: #3b82f6;
+          background: white;
+          width: 44px;
+          height: 44px;
+          border-radius: 50%;
+          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+          transition: all 0.3s ease;
+        }
+
+        .testimonials-swiper .swiper-button-next:hover,
+        .testimonials-swiper .swiper-button-prev:hover {
+          background: #3b82f6;
+          color: white;
+          transform: scale(1.1);
+        }
+
+        .testimonials-swiper .swiper-button-next:after,
+        .testimonials-swiper .swiper-button-prev:after {
+          font-size: 16px;
+          font-weight: bold;
+        }
+
+        .testimonials-swiper .swiper-slide {
+          height: auto;
+        }
+
+        .testimonials-swiper .swiper-slide-active {
+          transform: scale(1.05);
+        }
+      `}</style>
+    </div>
+  );
+}
