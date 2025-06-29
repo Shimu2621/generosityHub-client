@@ -1,4 +1,5 @@
-// Testimonials page updated now
+// import React from "react";
+// Updated the whole page
 
 /* eslint-disable react/no-unknown-property */
 /* eslint-disable react/prop-types */
