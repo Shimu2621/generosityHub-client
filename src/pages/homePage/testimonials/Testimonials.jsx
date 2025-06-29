@@ -1,4 +1,5 @@
-// Testimonials page updated
+// Testimonials page updated now
+
 /* eslint-disable react/no-unknown-property */
 /* eslint-disable react/prop-types */
 "use client";
