@@ -16,7 +16,11 @@ const PrivateRoute = ({ element, allowedRole }) => {
     return <Navigate to="/login" />;
   }
 
-  if (allowedRole && !allowedRole.includes(user.role)) {
+  // if (allowedRole && !allowedRole.includes(user.role)) {
+  //   return <Navigate to="/" />;
+  // }
+
+  if (allowedRole && (!user.role || !allowedRole.includes(user.role))) {
     return <Navigate to="/" />;
   }
 
