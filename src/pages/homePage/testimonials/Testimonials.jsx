@@ -124,11 +124,11 @@ export default function Testimonials() {
           <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-gray-900 mb-4 relative z-10">
             What Our Clients Say
           </h1>
-          <p className="text-xs sm:text-sm md:text-md lg:text-lg text-gray-500 font-semibold max-w-3xl mx-auto relative z-10">
+          <p className="text-xs sm:text-sm md:text-md lg:text-lg text-gray-600 max-w-3xl mx-auto relative z-10">
             Don&rdquo;t just take our word for it. Here&rdquo;s what industry
             leaders have to say about their experience working with us.
           </p>
-          <div className="mt-8 flex justify-center items-center gap-2 relative z-10">
+          <div className=" flex justify-center items-center gap-2 relative z-10">
             <StarRating rating={5} />
             <span className="text-sm text-gray-600 ml-2">
               Based on 500+ reviews

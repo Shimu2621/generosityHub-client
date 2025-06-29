@@ -16,42 +16,17 @@ const Login = () => {
     const password = form.password.value;
     const user = { email, password };
 
-    // try {
-    //   const response = await axios.post(
-    //     "https://generosity-hub-server.vercel.app/api/signin",
-    //     user,
-    //     { withCredentials: true }
-    //   );
-    //   console.log("Response: ", response.data);
-    //   navigate("/");
-    // } catch (error) {
-    //   console.error("Error: ", error.response?.data || error.message);
-    // }
-
     try {
       const response = await axios.post(
         "https://generosity-hub-server.vercel.app/api/signin",
         user,
         { withCredentials: true }
       );
-
-      // Get token and user
-      const token = response.data?.data?.token;
-      const userData = response.data?.data?.user;
-
-      console.log("Token:", token);
-      console.log("User:", userData);
-      toast.success("Login successful!");
-
-      // Optionally save to localStorage
-      localStorage.setItem("accessToken", token);
-      localStorage.setItem("user", JSON.stringify(userData));
-
-      // Navigate
+      console.log("Response: ", response.data);
+      toast.success("Login Successfull");
       navigate("/");
     } catch (error) {
       console.error("Error: ", error.response?.data || error.message);
-      toast.error(error.response?.data?.message || "Login failed");
     }
   };
 

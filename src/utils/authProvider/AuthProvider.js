@@ -10,28 +10,37 @@ const useAuthProvider = () => {
     const getUserFromToken = () => {
       try {
         const token = Cookies.get("accessToken");
-        console.log("Token:", token);
+        console.log("All cookies:", Cookies.get()); // Debug: see all cookies
+        console.log("Token from cookies:", token);
+
         if (token) {
           const decoded = jwtDecode(token);
-          console.log("decoded:", decoded);
+          console.log("Decoded token:", decoded);
           setUser(decoded);
-          setLoading(false);
         } else {
+          console.log("No token found in cookies");
           setUser(null);
-          setLoading(false);
         }
       } catch (error) {
-        console.log(error);
+        console.error("Error decoding token:", error);
         setUser(null);
+      } finally {
+        setLoading(false);
       }
     };
+
     getUserFromToken();
   }, []);
 
-  // Logout function to clear the token and reset the user state
   const logout = () => {
-    Cookies.remove("accessToken"); // Remove the token from cookies
-    setUser(null); // Set the user state to null
+    Cookies.remove("accessToken", {
+      path: "/",
+      domain:
+        window.location.hostname === "localhost"
+          ? undefined
+          : ".yourdomain.com",
+    });
+    setUser(null);
   };
 
   return { user, logout, loading };
