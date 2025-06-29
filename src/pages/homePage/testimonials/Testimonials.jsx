@@ -13,6 +13,7 @@ import {
   Navigation,
   EffectCoverflow,
 } from "swiper/modules";
+// Remove import Image from "next/image";
 
 // Import Swiper styles
 import "swiper/css";
@@ -198,6 +199,7 @@ export default function Testimonials() {
 
                     {/* Profile */}
                     <div className="flex items-center gap-4 mt-auto">
+                      {/* Remove Image tag */}
                       <div className="relative">
                         <img
                           src={testimonial.photo || "/placeholder.svg"}
