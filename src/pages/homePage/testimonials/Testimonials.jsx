@@ -1,4 +1,3 @@
-// import React from "react";
 // Updated the whole page
 
 /* eslint-disable react/no-unknown-property */
@@ -229,7 +228,7 @@ export default function Testimonials() {
         </div>
 
         {/* Call to Action */}
-        <div className="text-center">
+        {/* <div className="text-center">
           <div className="bg-white rounded-2xl shadow-lg p-8 max-w-2xl mx-auto">
             <h2 className="text-2xl font-bold text-gray-900 mb-4">
               Ready to Join Our Success Stories?
@@ -242,7 +241,7 @@ export default function Testimonials() {
               Get Started Today
             </button>
           </div>
-        </div>
+        </div> */}
       </div>
 
       {/* Custom Swiper Styles */}
