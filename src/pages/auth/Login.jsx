@@ -26,13 +26,10 @@ const Login = () => {
         { withCredentials: true }
       );
       console.log("Response: ", response.data);
-      // ✅ Set the cookie with correct key and options
-      Cookies.set("accessToken", response.data.token, {
-        expires: 7,
-        path: "/",
-        secure: true,
-        sameSite: "strict",
-      });
+
+      // ✅ Save token and user in localStorage
+      localStorage.setItem("accessToken", response.data.token);
+      localStorage.setItem("authUser", JSON.stringify(response.data.data.user));
 
       // ✅ Refresh auth state
       refreshUser();

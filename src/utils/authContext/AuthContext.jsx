@@ -1,5 +1,5 @@
 import { createContext, useContext } from "react";
-import useAuthProvider from "../authProvider/AuthProvider"; // ✅ Correct relative import
+import useAuthProvider from "../authProvider/AuthProvider";
 
 const AuthContext = createContext();
 
