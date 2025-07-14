@@ -5,9 +5,12 @@ import loginanimation from "../../../public/login-page.json";
 import { useNavigate } from "react-router";
 import { EyeIcon, EyeSlashIcon } from "@heroicons/react/24/outline";
 import toast from "react-hot-toast";
+import Cookies from "js-cookie";
+import { useAuth } from "../../utils/authContext/AuthContext";
 
 const Login = () => {
   const [showPassword, setShowPassword] = useState(false);
+  const { refreshUser } = useAuth();
   const navigate = useNavigate();
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -23,10 +26,21 @@ const Login = () => {
         { withCredentials: true }
       );
       console.log("Response: ", response.data);
+      // ✅ Set the cookie with correct key and options
+      Cookies.set("accessToken", response.data.token, {
+        expires: 7,
+        path: "/",
+        secure: true,
+        sameSite: "strict",
+      });
+
+      // ✅ Refresh auth state
+      refreshUser();
       toast.success("Login Successfull");
       navigate("/");
     } catch (error) {
       console.error("Error: ", error.response?.data || error.message);
+      toast.error("Login failed");
     }
   };
 

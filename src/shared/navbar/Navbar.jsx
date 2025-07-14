@@ -1,11 +1,12 @@
 import { Link, NavLink, useNavigate } from "react-router";
 import navlogo from "../../../public/images/navbarlogo/navlogo1.png";
 import toast from "react-hot-toast";
-import useAuthProvider from "../../utils/authProvider/AuthProvider";
+
+import { useAuth } from "@/utils/authContext/AuthContext";
 
 const Navbar = () => {
   const navigate = useNavigate();
-  const { user, logout } = useAuthProvider(); // Get user and logout function from authProvider.js
+  const { user, logout, loading } = useAuth(); // Get user and logout function from authProvider.js
   console.log("user:", user);
 
   const handleLogout = () => {
