@@ -209,7 +209,7 @@ export default function Testimonials() {
                           alt={testimonial.name}
                           width={60}
                           height={60}
-                          className="rounded-badge object-cover shadow-lg"
+                          className="rounded-full object-cover shadow-lg"
                         />
                       </div>
                       <div>
