@@ -184,13 +184,13 @@ export default function Testimonials() {
                   <CardContent className="p-8 h-full flex flex-col">
                     {/* Beautiful Large Quote */}
                     <div className="mb-6 relative flex-grow">
-                      <div className="absolute -top-4 -left-2 text-6xl font-serif text-transparent bg-gradient-to-br from-green-800 via-green-500 to-green-300 bg-clip-text opacity-60 select-none">
+                      <div className="absolute -top-4 -left-2 text-6xl font-serif text-transparent bg-gradient-to-br from-green-800 via-green-600 to-green-300 bg-clip-text opacity-60 select-none">
                         &rdquo;
                       </div>
                       <p className="text-gray-700 leading-relaxed italic pt-8 relative z-10 mb-4">
                         {testimonial.quote}
                       </p>
-                      <div className="absolute -bottom-2 -right-2 text-6xl font-serif text-transparent bg-gradient-to-br from-blue-400 via-purple-500 to-pink-500 bg-clip-text opacity-60 rotate-180 select-none">
+                      <div className="absolute -bottom-2 -right-2 text-6xl font-serif text-transparent bg-gradient-to-br  from-green-800 via-green-600 to-green-300 bg-clip-text opacity-60 rotate-180 select-none">
                         &rdquo;
                       </div>
                     </div>
@@ -259,18 +259,18 @@ export default function Testimonials() {
         }
 
         .testimonials-swiper .swiper-pagination-bullet {
-          background: #3b82f6;
+          background: #4f772d;
           opacity: 0.3;
         }
 
         .testimonials-swiper .swiper-pagination-bullet-active {
           opacity: 1;
-          background: #3b82f6;
+          background: #4f772d;
         }
 
         .testimonials-swiper .swiper-button-next,
         .testimonials-swiper .swiper-button-prev {
-          color: #3b82f6;
+          color: #4f772d;
           background: white;
           width: 44px;
           height: 44px;
@@ -281,7 +281,7 @@ export default function Testimonials() {
 
         .testimonials-swiper .swiper-button-next:hover,
         .testimonials-swiper .swiper-button-prev:hover {
-          background: #3b82f6;
+          background: #4f772d;
           color: white;
           transform: scale(1.1);
         }
