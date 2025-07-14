@@ -119,7 +119,7 @@ export default function Testimonials() {
           </div>
 
           <h1 className="text-green-700 text-sm sm:text-md md:text-lg lg:text-xl font-semibold italic relative z-10">
-            Our Gallery
+            Our Testimonials
           </h1>
           <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-gray-900 mb-4 relative z-10">
             What Our Clients Say
@@ -184,7 +184,7 @@ export default function Testimonials() {
                   <CardContent className="p-8 h-full flex flex-col">
                     {/* Beautiful Large Quote */}
                     <div className="mb-6 relative flex-grow">
-                      <div className="absolute -top-4 -left-2 text-6xl font-serif text-transparent bg-gradient-to-br from-blue-400 via-purple-500 to-pink-500 bg-clip-text opacity-60 select-none">
+                      <div className="absolute -top-4 -left-2 text-6xl font-serif text-transparent bg-gradient-to-br from-green-800 via-green-500 to-green-300 bg-clip-text opacity-60 select-none">
                         &rdquo;
                       </div>
                       <p className="text-gray-700 leading-relaxed italic pt-8 relative z-10 mb-4">
@@ -209,7 +209,7 @@ export default function Testimonials() {
                           alt={testimonial.name}
                           width={60}
                           height={60}
-                          className="rounded-full object-cover ring-4 ring-white shadow-lg"
+                          className="rounded-badge object-cover ring-4 ring-white shadow-lg"
                         />
                       </div>
                       <div>
