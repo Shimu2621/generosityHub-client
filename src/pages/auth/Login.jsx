@@ -6,7 +6,7 @@ import { useNavigate } from "react-router";
 import { EyeIcon, EyeSlashIcon } from "@heroicons/react/24/outline";
 import toast from "react-hot-toast";
 import Cookies from "js-cookie";
-import { useAuth } from "../../utils/authContext/AuthContext";
+import { useAuth } from "@/utils/authContext/AuthContext";
 
 const Login = () => {
   const [showPassword, setShowPassword] = useState(false);

@@ -1,10 +1,10 @@
 import { CiEdit } from "react-icons/ci";
 // import toast from "react-hot-toast";
 // import axios from "axios";
-import useAuthProvider from "../../utils/authProvider/AuthProvider";
+import { useAuth } from "@/utils/authContext/AuthContext";
 
 const Profile = () => {
-  const { user, loading } = useAuthProvider();
+  const { user, loading } = useAuth();
   // const [userProfile, setUserProfile] = useState({
   //   userName: "",
   //   email: "",

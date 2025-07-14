@@ -1,11 +1,10 @@
 // TEMP: Trigger casing update for Vercel build
 
+import { useAuth } from "@/utils/authContext/AuthContext";
 import axios from "axios";
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import { useParams } from "react-router";
-
-import { useAuth } from "@/utils/authContext/AuthContext";
 
 const SingleFundraiser = () => {
   const { user } = useAuth();
