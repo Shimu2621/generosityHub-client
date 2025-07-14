@@ -50,7 +50,7 @@ const testimonials = [
     role: "Product Manager",
     company: "InnovateLab",
     photo:
-      "https://images.unsplash.com/photo-1494790108377-be9c29b29330?fm=jpg&q=60&w=3000&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8aGFwcHklMjB3b21hbnxlbnwwfHwwfHx8MA%3D%3D",
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRMvCib3OVB-XVWfB7yOAqfZAk1BcFa94HAjLJhzz6cPWMe9IQeORkwiHCk2BmX7Lg6PuI&usqp=CAU",
     quote:
       "The attention to detail and professionalism exceeded all our expectations. This solution has streamlined our entire workflow process.",
     rating: 5,
