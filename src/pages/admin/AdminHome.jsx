@@ -1,6 +1,6 @@
 import React from "react";
 import Lottie from "lottie-react";
-import welcomeAnimation from "../../../public/welcome.json";
+import welcomeAnimation from "../../assets/animations/welcome.json";
 
 const AdminHome = () => {
   return (

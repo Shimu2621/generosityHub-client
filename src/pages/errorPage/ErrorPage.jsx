@@ -1,4 +1,4 @@
-import erroranimation from "../../../public/error-page.json";
+import erroranimation from "../../assets/animations/error-page.json";
 import Lottie from "lottie-react";
 import { Link } from "react-router";
 

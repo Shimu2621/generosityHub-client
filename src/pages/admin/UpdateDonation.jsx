@@ -3,7 +3,7 @@ import React, { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router";
 import { Formik, Form, Field, ErrorMessage } from "formik";
 import * as Yup from "yup";
-import donationPage from "../../../public/donationPage.json";
+import donationPage from "../../assets/animations/donationPage.json";
 import Lottie from "lottie-react";
 import toast from "react-hot-toast";
 

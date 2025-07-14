@@ -1,6 +1,6 @@
 import Lottie from "lottie-react";
 import { useState } from "react";
-import registeranimation from "../../../public/login-page.json";
+import registeranimation from "../../assets/animations/login-page.json";
 import axios from "axios";
 import { useNavigate } from "react-router";
 import toast from "react-hot-toast";

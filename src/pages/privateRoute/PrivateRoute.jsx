@@ -1,9 +1,9 @@
 /* eslint-disable react/prop-types */
 import { Navigate } from "react-router";
-import useAuthProvider from "../../utils/authProvider/AuthProvider";
+import { useAuth } from "@/utils/authContext/AuthContext";
 
 const PrivateRoute = ({ element, allowedRole }) => {
-  const { user, loading } = useAuthProvider();
+  const { user, loading } = useAuth();
 
   console.log(user);
   console.log(allowedRole);

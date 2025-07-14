@@ -1,7 +1,6 @@
 import Lottie from "lottie-react";
 import React, { useState } from "react";
-// import createfund from "../../../public/create-fundraiser.json";
-import createAnimation from "../../../public/create-animation.json";
+import createAnimation from "../../assets/animations/create-animation.json";
 import toast from "react-hot-toast";
 import axios from "axios";
 const CreateFundraiser = () => {

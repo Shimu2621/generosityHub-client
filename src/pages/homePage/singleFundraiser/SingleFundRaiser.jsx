@@ -4,10 +4,11 @@ import axios from "axios";
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import { useParams } from "react-router";
-import useAuthProvider from "../../../utils/authProvider/AuthProvider";
+
+import { useAuth } from "@/utils/authContext/AuthContext";
 
 const SingleFundraiser = () => {
-  const { user } = useAuthProvider();
+  const { user } = useAuth();
   const { id } = useParams();
   const [fundraiser, setFundraiser] = useState({});
   const [loading, setLoading] = useState(true);

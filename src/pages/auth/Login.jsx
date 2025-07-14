@@ -1,7 +1,7 @@
 import { useState } from "react";
 import axios from "axios";
 import Lottie from "lottie-react";
-import loginanimation from "../../../public/login-page.json";
+import loginanimation from "../../assets/animations/login-page.json";
 import { useNavigate } from "react-router";
 import { EyeIcon, EyeSlashIcon } from "@heroicons/react/24/outline";
 import toast from "react-hot-toast";

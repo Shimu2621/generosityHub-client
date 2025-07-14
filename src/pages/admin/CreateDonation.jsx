@@ -2,7 +2,7 @@ import React from "react";
 import { Formik, Form, Field, ErrorMessage } from "formik";
 import * as Yup from "yup";
 import Lottie from "lottie-react";
-import createAnimation from "../../../public/create-animation.json";
+import createAnimation from "../../assets/animations/create-animation.json";
 import axios from "axios";
 import toast from "react-hot-toast";
 

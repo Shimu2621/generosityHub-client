@@ -1,6 +1,6 @@
 import Lottie from "lottie-react";
 import { useEffect } from "react";
-import contactanimation from "../../../public/contactUs-animation.json";
+import contactanimation from "../../assets/animations/contactUs-animation.json";
 import AOS from "aos";
 import "aos/dist/aos.css";
 

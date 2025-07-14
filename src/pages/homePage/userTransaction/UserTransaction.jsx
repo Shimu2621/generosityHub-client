@@ -1,10 +1,11 @@
 import axios from "axios";
 import { useEffect, useState } from "react";
 import { useParams } from "react-router";
-import useAuthProvider from "../../../utils/authProvider/AuthProvider";
+
+import { useAuth } from "@/utils/authContext/AuthContext";
 
 const UserTransaction = () => {
-  const { user, loading } = useAuthProvider();
+  const { user, loading } = useAuth();
   console.log("User", user);
   const { id } = useParams();
   const [transactions, setTransactions] = useState([]);

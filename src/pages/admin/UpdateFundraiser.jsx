@@ -7,7 +7,7 @@ import Lottie from "lottie-react";
 import toast from "react-hot-toast";
 
 // Lottie animation (assuming the file is available)
-import donationPage from "../../../public/donationPage.json";
+import donationPage from "../../assets/animations/donationPage.json";
 
 // Validation schema using Yup
 const FundraiserSchema = Yup.object().shape({
